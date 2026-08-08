@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium | Raze Prime</title>
+<meta name="description" content="Unlock Raze Prime Premium — higher limits, exclusive commands, priority support. Pay in INR, crypto, or PayPal.">
+<meta property="og:title" content="Premium | Raze Prime">
+<meta property="og:description" content="Unlock Raze Prime Premium — higher limits, exclusive commands, priority support. Pay in INR, crypto, or PayPal.">
+<meta property="og:image" content="/raze-prime-logo.png">
+<meta name="theme-color" content="#ff2244">
+<link rel="icon" href="/raze-prime-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#08090c;
+    --panel:#111319;
+    --panel-2:#15171f;
+    --line:#22242e;
+    --ink:#e7e8ec;
+    --ink-dim:#8b8d99;
+    --ink-faint:#54566333;
+    --red:#ff2244;
+    --red-dim:#ff224422;
+    --red-glow:#ff224455;
+    --gold:#ffb020;
+    --mono:'JetBrains Mono',monospace;
+    --disp:'Space Grotesk',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:var(--disp);overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  ::selection{background:var(--red);color:#fff;}
+  a{color:inherit;text-decoration:none;}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:200;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 5vw;
+    background:linear-gradient(to bottom, rgba(8,9,12,.92), rgba(8,9,12,0));
+    backdrop-filter:blur(6px);
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-weight:600;font-size:14px;letter-spacing:.05em;}
+  .brand img{width:30px;height:30px;border-radius:8px;}
+  .brand .dot{width:6px;height:6px;border-radius:50%;background:#3ee06f;box-shadow:0 0 8px #3ee06f;display:inline-block;margin-left:4px;}
+  nav.links{display:flex;gap:32px;font-family:var(--mono);font-size:12.5px;color:var(--ink-dim);}
+  nav.links a:hover{color:var(--ink);}
+  .btn{font-family:var(--mono);font-size:12.5px;font-weight:600;padding:10px 18px;border-radius:7px;border:1px solid var(--line);letter-spacing:.02em;transition:all .2s;white-space:nowrap;}
+  .btn-primary{background:var(--red);color:#fff;border-color:var(--red);}
+  .btn-primary:hover{box-shadow:0 0 24px var(--red-glow);transform:translateY(-1px);}
+  .btn-ghost{color:var(--ink-dim);}
+  .btn-ghost:hover{color:var(--ink);border-color:var(--ink-dim);}
+  @media (max-width:900px){ nav.links{display:none;} }
+
+  .hero{
+    padding:150px 5vw 70px;text-align:center;position:relative;
+    background:radial-gradient(ellipse 60% 50% at 50% 0%, var(--red-dim), transparent 70%), var(--bg);
+  }
+  .hero::before{
+    content:'';position:absolute;inset:0;pointer-events:none;opacity:.3;
+    background-image:linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 60% 50% at 50% 10%, black, transparent 75%);
+  }
+  .pill{
+    font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;color:var(--gold);
+    border:1px solid #ffb02044;background:#ffb02011;padding:7px 16px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;position:relative;z-index:1;
+  }
+  .hero h1{font-size:clamp(38px,7vw,72px);font-weight:700;letter-spacing:-.03em;position:relative;z-index:1;}
+  .hero h1 span{color:var(--red);}
+  .hero p{max-width:560px;margin:18px auto 0;color:var(--ink-dim);font-size:16px;line-height:1.6;position:relative;z-index:1;}
+
+  .currency-tabs{
+    display:inline-flex;gap:4px;margin:36px auto 0;padding:5px;border:1px solid var(--line);
+    border-radius:11px;background:var(--panel);position:relative;z-index:1;
+  }
+  .ctab{
+    font-family:var(--mono);font-size:12.5px;padding:9px 20px;border-radius:8px;color:var(--ink-dim);
+    cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:7px;
+  }
+  .ctab.active{background:var(--red);color:#fff;}
+  .ctab:hover:not(.active){color:var(--ink);}
+
+  section.plans{padding:20px 5vw 100px;}
+  .plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1120px;margin:0 auto;}
+  @media (max-width:940px){ .plan-grid{grid-template-columns:1fr;max-width:440px;} }
+
+  .plan{
+    border:1px solid var(--line);border-radius:18px;padding:32px 28px;background:var(--panel);
+    display:flex;flex-direction:column;position:relative;transition:transform .2s, border-color .2s;
+  }
+  .plan:hover{transform:translateY(-4px);border-color:#3a3d4a;}
+  .plan.featured{
+    border-color:var(--red);background:linear-gradient(180deg, #ff224412, var(--panel) 40%);
+  }
+  .plan.featured::before{
+    content:'MOST POPULAR';position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    background:var(--red);color:#fff;font-family:var(--mono);font-size:10px;letter-spacing:.1em;
+    padding:5px 14px;border-radius:999px;white-space:nowrap;
+  }
+  .plan .tier{font-family:var(--mono);font-size:12px;color:var(--ink-dim);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+  .plan .tier.gold{color:var(--gold);}
+  .plan h3{font-size:24px;font-weight:700;margin-bottom:18px;}
+  .price{display:flex;align-items:baseline;gap:6px;margin-bottom:4px;}
+  .price .amt{font-family:var(--mono);font-size:40px;font-weight:700;}
+  .price .cur{font-family:var(--mono);font-size:16px;color:var(--ink-dim);}
+  .price .per{font-family:var(--mono);font-size:12.5px;color:var(--ink-dim);}
+  .price-sub{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);margin-bottom:24px;min-height:16px;}
+  .features{list-style:none;flex:1;margin-bottom:28px;}
+  .features li{
+    display:flex;align-items:flex-start;gap:10px;font-size:13.5px;color:var(--ink-dim);
+    padding:9px 0;border-top:1px solid var(--line);line-height:1.5;
+  }
+  .features li:first-child{border-top:none;}
+  .features li .check{color:var(--red);flex-shrink:0;font-family:var(--mono);font-weight:700;margin-top:1px;}
+  .plan.featured .features li .check{color:var(--red);}
+  .plan-cta{
+    text-align:center;padding:13px;border-radius:9px;font-family:var(--mono);font-size:13px;font-weight:600;
+    border:1px solid var(--line);color:var(--ink-dim);transition:all .2s;
+  }
+  .plan.featured .plan-cta{background:var(--red);color:#fff;border-color:var(--red);}
+  .plan-cta:hover{border-color:var(--ink-dim);color:var(--ink);}
+  .plan.featured .plan-cta:hover{box-shadow:0 0 20px var(--red-glow);}
+
+  .crypto-note{
+    max-width:1120px;margin:16px auto 0;text-align:center;font-family:var(--mono);
+    font-size:11.5px;color:var(--ink-faint);
+  }
+
+  .pay-methods{
+    max-width:900px;margin:60px auto 0;border:1px solid var(--line);border-radius:16px;
+    padding:36px;background:var(--panel);
+  }
+  .pay-methods h3{font-size:19px;font-weight:600;margin-bottom:20px;text-align:center;}
+  .methods-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .method{
+    border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;
+    background:var(--panel-2);
+  }
+  .method .mname{font-family:var(--mono);font-weight:600;font-size:13.5px;margin-bottom:6px;}
+  .method .mdesc{font-size:12px;color:var(--ink-dim);line-height:1.5;}
+  @media (max-width:640px){ .methods-row{grid-template-columns:1fr;} }
+
+  .faq-section{padding:20px 5vw 110px;max-width:760px;margin:0 auto;}
+  .eyebrow{font-family:var(--mono);font-size:11.5px;color:var(--red);letter-spacing:.12em;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin-bottom:16px;justify-content:center;}
+  .eyebrow::before,.eyebrow::after{content:'';width:20px;height:1px;background:var(--red);}
+  .faq-section h2{font-size:clamp(26px,4vw,36px);font-weight:700;text-align:center;margin-bottom:44px;}
+  .faq-item{border-bottom:1px solid var(--line);padding:20px 0;cursor:pointer;}
+  .faq-item .q{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:15px;}
+  .faq-item .q .plus{font-family:var(--mono);color:var(--red);font-size:18px;transition:transform .25s;}
+  .faq-item.open .q .plus{transform:rotate(45deg);}
+  .faq-item .a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-dim);font-size:14px;line-height:1.6;}
+  .faq-item.open .a{max-height:220px;padding-top:12px;}
+
+  footer{padding:48px 5vw 32px;border-top:1px solid var(--line);text-align:center;}
+  footer p{font-family:var(--mono);font-size:11.5px;color:var(--ink-faint);}
+  footer a.back{display:inline-block;margin-bottom:18px;font-family:var(--mono);font-size:12.5px;color:var(--ink-dim);}
+  footer a.back:hover{color:var(--red);}
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html" class="brand">
+    <img src="/raze-prime-logo.png" alt="Raze Prime logo" onerror="this.style.display='none'">
+    RAZE PRIME <span class="dot"></span>
+  </a>
+  <nav class="links">
+    <a href="index.html#modules">Modules</a>
+    <a href="index.html#steps">Get Started</a>
+    <a href="index.html#support">Support</a>
+  </nav>
+  <a href="index.html" class="btn btn-ghost">← Back Home</a>
+</header>
+
+<section class="hero">
+  <div class="pill">⚡ RAZE PRIME+</div>
+  <h1>Unlock <span>Premium</span></h1>
+  <p>Higher rate limits, exclusive commands, priority music queues, and custom branding — pick the tier that fits your server.</p>
+
+  <div class="currency-tabs" id="currencyTabs">
+    <div class="ctab active" data-cur="inr">₹ INR</div>
+    <div class="ctab" data-cur="usd">$ USD / PayPal</div>
+    <div class="ctab" data-cur="crypto">◆ Crypto</div>
+  </div>
+</section>
+
+<section class="plans">
+  <div class="plan-grid" id="planGrid">
+    <!-- Starter -->
+    <div class="plan">
+      <div class="tier">Starter</div>
+      <h3>Boost</h3>
+      <div class="price">
+        <span class="cur cur-inr">₹</span><span class="amt" data-inr="149" data-usd="2.99" data-crypto="≈0.0009">149</span>
+        <span class="per">/ mo</span>
+      </div>
+      <div class="price-sub" data-note-usd="Charged via PayPal in USD" data-note-crypto="BTC / ETH / USDT (TRC20)" data-note-inr="UPI, cards, netbanking"></div>
+      <ul class="features">
+        <li><span class="check">✓</span> 2x AutoMod trigger limits</li>
+        <li><span class="check">✓</span> Priority music queue position</li>
+        <li><span class="check">✓</span> Custom welcome card colors</li>
+        <li><span class="check">✓</span> Ad-free bot status messages</li>
+        <li><span class="check">✓</span> Boost badge in support server</li>
+      </ul>
+      <a href="#checkout" class="plan-cta">Get Boost</a>
+    </div>
+
+    <!-- Pro -->
+    <div class="plan featured">
+      <div class="tier">Most Value</div>
+      <h3>Prime Pro</h3>
+      <div class="price">
+        <span class="cur cur-inr">₹</span><span class="amt" data-inr="349" data-usd="6.99" data-crypto="≈0.0021">349</span>
+        <span class="per">/ mo</span>
+      </div>
+      <div class="price-sub" data-note-usd="Charged via PayPal in USD" data-note-crypto="BTC / ETH / USDT (TRC20)" data-note-inr="UPI, cards, netbanking"></div>
+      <ul class="features">
+        <li><span class="check">✓</span> Everything in Boost</li>
+        <li><span class="check">✓</span> Unlimited AutoMod thresholds</li>
+        <li><span class="check">✓</span> Exclusive AI-powered moderation</li>
+        <li><span class="check">✓</span> Custom bot nickname &amp; avatar per server</li>
+        <li><span class="check">✓</span> 24/7 lossless music streaming</li>
+        <li><span class="check">✓</span> Priority ticket support</li>
+      </ul>
+      <a href="#checkout" class="plan-cta">Get Prime Pro</a>
+    </div>
+
+    <!-- Elite -->
+    <div class="plan">
+      <div class="tier gold">Elite</div>
+      <h3>Prime Elite</h3>
+      <div class="price">
+        <span class="cur cur-inr">₹</span><span class="amt" data-inr="899" data-usd="17.99" data-crypto="≈0.0053">899</span>
+        <span class="per">/ mo</span>
+      </div>
+      <div class="price-sub" data-note-usd="Charged via PayPal in USD" data-note-crypto="BTC / ETH / USDT (TRC20)" data-note-inr="UPI, cards, netbanking"></div>
+      <ul class="features">
+        <li><span class="check">✓</span> Everything in Prime Pro</li>
+        <li><span class="check">✓</span> Multi-server license (up to 5)</li>
+        <li><span class="check">✓</span> White-label bot branding</li>
+        <li><span class="check">✓</span> Dedicated onboarding call</li>
+        <li><span class="check">✓</span> Direct dev line for feature requests</li>
+        <li><span class="check">✓</span> Early access to new modules</li>
+      </ul>
+      <a href="#checkout" class="plan-cta">Get Elite</a>
+    </div>
+  </div>
+  <p class="crypto-note">Crypto prices are approximate and calculated at the live rate when your invoice is generated. All plans billed monthly, cancel anytime.</p>
+
+  <div class="pay-methods" id="checkout">
+    <h3>Accepted Payment Methods</h3>
+    <div class="methods-row">
+      <div class="method">
+        <div class="mname">🇮🇳 UPI / Cards / Netbanking</div>
+        <div class="mdesc">Pay directly in INR — UPI, debit/credit cards, and netbanking supported for Indian customers.</div>
+      </div>
+      <div class="method">
+        <div class="mname">◆ Cryptocurrency</div>
+        <div class="mdesc">BTC, ETH, and USDT (TRC20) accepted. Invoice generated at checkout with a live exchange rate.</div>
+      </div>
+      <div class="method">
+        <div class="mname">PayPal</div>
+        <div class="mdesc">Pay in USD via PayPal — available for international customers outside India.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section">
+  <div class="eyebrow">Premium FAQ</div>
+  <h2>Billing Questions</h2>
+  <div id="premiumFaq">
+    <div class="faq-item open">
+      <div class="q">How do I activate Premium after paying?<span class="plus">+</span></div>
+      <div class="a">Open a ticket in the support server with your payment confirmation and the server ID you want upgraded — our team activates it within a few hours.</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">Can I switch between currencies?<span class="plus">+</span></div>
+      <div class="a">Yes — INR, PayPal (USD), and crypto are just different ways to pay for the same tier. Pick whichever is easiest for you at checkout.</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">Is there a refund policy?<span class="plus">+</span></div>
+      <div class="a">Refunds are available within 48 hours of purchase if Premium features haven't been activated on your server. Contact support to request one.</div>
+    </div>
+    <div class="faq-item">
+      <div class="q">Do prices include tax?<span class="plus">+</span></div>
+      <div class="a">INR prices are inclusive of applicable taxes. USD/PayPal and crypto payments may be subject to your local tax regulations.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="index.html" class="back">← Back to Raze Prime</a>
+  <p>© 2026 Raze Prime. All rights reserved.</p>
+</footer>
+
+<script>
+  var rates = { inr: {symbol:'₹', key:'inr'}, usd: {symbol:'$', key:'usd'}, crypto: {symbol:'', key:'crypto'} };
+  var current = 'inr';
+
+  function render(){
+    document.querySelectorAll('.amt').forEach(function(el){
+      var val = el.dataset[current];
+      el.textContent = val;
+    });
+    document.querySelectorAll('.cur-inr').forEach(function(el){
+      el.textContent = current === 'inr' ? '₹' : (current === 'usd' ? '$' : '');
+      el.style.display = current === 'crypto' ? 'none' : 'inline';
+    });
+    document.querySelectorAll('.price-sub').forEach(function(el){
+      el.textContent = el.dataset['note' + current.charAt(0).toUpperCase() + current.slice(1)];
+    });
+  }
+
+  document.querySelectorAll('.ctab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.ctab').forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+      current = tab.dataset.cur;
+      render();
+    });
+  });
+  render();
+
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    item.querySelector('.q').addEventListener('click', function(){
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('#premiumFaq .faq-item').forEach(function(i){ i.classList.remove('open'); });
+      if(!isOpen) item.classList.add('open');
+    });
+  });
+</script>
+</body>
+</html>
